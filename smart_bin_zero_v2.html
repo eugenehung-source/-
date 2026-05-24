@@ -1,0 +1,408 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+@keyframes floatScreen{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes fall{0%{transform:translateY(-70px) rotate(-15deg);opacity:0}65%{transform:translateY(5px) rotate(4deg);opacity:1}100%{transform:translateY(0) rotate(0);opacity:1}}
+@keyframes splat{0%{transform:scale(0);opacity:1}100%{transform:scale(3);opacity:0}}
+@keyframes floatLbl{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-52px);opacity:0}}
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes pg{0%,100%{opacity:1}50%{opacity:0.2}}
+@keyframes popIn{0%{opacity:0;transform:scale(0.75)}70%{transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+@keyframes slideUp{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes scan{0%{transform:translateY(0)}100%{transform:translateY(360px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+.page{display:flex;flex-direction:column;align-items:center;padding:14px 6px 22px;gap:0;width:100%;}
+.screen-outer{width:400px;background:#1a1a2e;border:3px solid #2a2a4a;border-radius:12px;position:relative;overflow:hidden;animation:floatScreen 4s ease-in-out infinite;}
+.scanl{position:absolute;top:0;left:0;width:100%;height:3px;background:rgba(74,222,128,0.13);animation:scan 3.5s linear infinite;pointer-events:none;z-index:2;}
+.sp{padding:10px 12px 10px;}
+.tb{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;}
+.br{font-size:11px;color:#7fc4fd;font-weight:500;font-family:monospace;}
+.lr{display:flex;align-items:center;gap:4px;font-size:10px;color:#4ade80;}
+.ld{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pg 1.2s infinite;}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cb{background:#0d1b2e;border-radius:8px;border:0.5px solid #1e3a5a;padding:8px 10px 6px;}
+.cl{font-size:9px;color:#7fc4fd;font-family:monospace;margin-bottom:5px;}
+.po{position:absolute;inset:0;background:#1a1a2e;border-radius:9px;padding:10px 12px;display:none;z-index:5;}
+.po.show{display:block;animation:slideUp 0.38s ease;}
+.ph{display:flex;align-items:center;gap:7px;margin-bottom:7px;}
+.pw{background:#0d1b2e;border:0.5px solid #f59e0b;border-radius:8px;padding:8px 12px;display:flex;align-items:baseline;gap:5px;margin-bottom:7px;}
+.pn{font-size:30px;font-weight:500;color:#fcd34d;font-family:monospace;}
+.pu{font-size:12px;color:#f59e0b;}
+.pg2{margin-left:auto;font-size:10px;color:#94a3b8;font-family:monospace;}
+.peq{font-size:11px;color:#94a3b8;margin-bottom:6px;}
+.peq em{color:#fca5a5;font-style:normal;font-weight:500;}
+.pnd{font-size:10px;color:#94a3b8;border-left:2.5px solid #f59e0b;padding:5px 9px;background:#0d1b2e;border-radius:0 6px 6px 0;line-height:1.6;margin-bottom:8px;font-family:monospace;}
+.pm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:7px;}
+.pmc{background:#0d1b2e;border-radius:6px;padding:5px 7px;}
+.pml{font-size:9px;color:#475569;font-family:monospace;}
+.pmv{font-size:12px;font-weight:500;color:#e2e8f0;font-family:monospace;}
+.pcl{width:100%;padding:6px;background:#0d2a1a;border:0.5px solid #4ade80;border-radius:6px;color:#4ade80;font-size:10px;font-family:monospace;cursor:pointer;}
+.gs{width:400px;background:#0a2a1a;border:0.5px solid #1a5a2a;border-radius:0 0 6px 6px;padding:7px 14px;display:flex;align-items:center;gap:10px;}
+.gsl{font-size:9px;color:#4ade80;font-family:monospace;white-space:nowrap;}
+.gsn{font-size:18px;font-weight:500;color:#a7f3d0;font-family:monospace;}
+.gsu{font-size:10px;color:#4ade80;margin-left:3px;}
+.gss{font-size:9px;color:#2a6a3a;margin-left:auto;white-space:nowrap;}
+.ba{display:flex;flex-direction:column;align-items:center;width:100%;position:relative;}
+.tr{width:228px;height:22px;background:#9a9ea2;border:2px solid #7a7e82;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;gap:5px;}
+.rs{width:13px;height:5px;background:#6a6e72;border-radius:3px;}
+.lid{width:228px;height:24px;background:#9a9ea2;border:2px solid #7a7e82;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:5px;transform-origin:center top;transition:transform 0.28s ease;position:relative;z-index:2;}
+.lid.open{transform:rotate(-28deg);}
+.ls{width:13px;height:5px;background:#6a6e72;border-radius:3px;}
+.bw{width:208px;background:#b8bcc0;border:2px solid #8a8e92;border-radius:0 0 12px 12px;position:relative;}
+.bw.shake{animation:shakeX 0.5s ease;}
+.bi{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;}
+.sr{display:flex;align-items:center;gap:7px;}
+.sl{width:10px;height:10px;border-radius:50%;background:#4ade80;border:1.5px solid #166534;transition:background 0.2s;}
+.sl.active{background:#fbbf24;border-color:#92400e;animation:pg 0.5s infinite;}
+.st{font-size:10px;color:#374151;font-family:monospace;}
+.gwr{background:#d4d8dc;border-radius:8px;border:1px solid #9aa0a6;padding:8px 10px;}
+.gwl{font-size:9px;color:#4b5563;margin-bottom:5px;font-family:monospace;}
+.gtk{height:10px;background:#e5e7eb;border-radius:5px;overflow:hidden;border:0.5px solid #9ca3af;}
+.gbr{height:100%;background:#16a34a;border-radius:5px;transition:width 1.3s ease;}
+.gv{font-size:10px;color:#1f2937;margin-top:4px;font-family:monospace;}
+.tg{position:absolute;right:-4px;top:44px;background:#e5e7eb;border:1px solid #9ca3af;border-radius:6px;padding:5px 7px;font-size:8px;color:#374151;line-height:1.6;font-family:monospace;width:68px;}
+.dz{position:absolute;inset:0;pointer-events:none;z-index:10;}
+.particle{position:absolute;font-size:22px;pointer-events:none;animation:fall 0.55s cubic-bezier(.22,.68,0,1.2) forwards;}
+.spr{position:absolute;width:28px;height:28px;border-radius:50%;border:2.5px solid #f59e0b;pointer-events:none;animation:splat 0.65s ease-out forwards;}
+.fl{position:absolute;font-size:13px;font-weight:500;color:#166534;pointer-events:none;animation:floatLbl 1.2s ease-out forwards;font-family:monospace;}
+.wr{display:flex;justify-content:space-between;padding:0 22px;width:100%;margin-top:4px;}
+.wh{width:28px;height:16px;background:#4b5563;border-radius:0 0 14px 14px;border:1.5px solid #374151;}
+.whi{width:14px;height:8px;background:#6b7280;border-radius:0 0 7px 7px;margin:2px auto 0;}
+.spt{display:none;align-items:center;gap:6px;background:#FAEEDA;border:0.5px solid #FAC775;border-radius:8px;padding:6px 10px;font-size:10px;color:#633806;font-family:monospace;margin-top:6px;width:208px;}
+.spt.show{display:flex;}
+.tp{width:400px;margin-top:14px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:14px;padding:14px 16px;}
+.tt{font-size:11px;color:var(--color-text-secondary);margin-bottom:10px;font-weight:500;}
+.tgd{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;}
+.tbtn{border:0.5px solid var(--color-border-secondary);border-radius:10px;background:var(--color-background-secondary);cursor:pointer;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.15s;}
+.tbtn:hover{background:var(--color-background-tertiary);}
+.tbtn:active{transform:scale(0.95);}
+.tbtn:disabled{opacity:0.4;cursor:not-allowed;}
+.te{font-size:24px;line-height:1;}
+.tn{font-size:11px;color:var(--color-text-primary);font-weight:500;}
+.tgg{font-size:10px;color:var(--color-text-tertiary);}
+.ttg{font-size:9px;color:#854F0B;background:#FAEEDA;border-radius:4px;padding:1px 5px;}
+.tr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.rb{padding:8px;border-radius:10px;border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;font-size:11px;color:var(--color-text-secondary);transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:5px;}
+.rb:hover{background:var(--color-background-secondary);}
+.ppl{display:flex;justify-content:space-between;align-items:flex-end;width:400px;height:48px;padding:0 8px;margin-top:8px;}
+.person{display:flex;flex-direction:column;align-items:center;gap:1px;animation:bob 2.5s ease-in-out infinite;}
+</style>
+
+<div class="page">
+
+<div class="screen-outer">
+  <div class="scanl"></div>
+  <div class="sp">
+    <div class="tb">
+      <span class="br">WASTE·S · 商院監測</span>
+      <div class="lr"><div class="ld"></div>LIVE</div>
+      <span style="font-size:10px;color:#475569;font-family:monospace;" id="clk">--:--:--</span>
+    </div>
+    <div class="cg">
+      <div class="cb">
+        <div class="cl">今日廚餘 (g)</div>
+        <svg width="100%" viewBox="0 0 160 72">
+          <line x1="24" y1="4" x2="24" y2="56" stroke="#2a4060" stroke-width="0.5"/>
+          <line x1="24" y1="56" x2="158" y2="56" stroke="#2a4060" stroke-width="0.5"/>
+          <text x="20" y="57" text-anchor="end" font-size="7" fill="#475569" font-family="monospace">0</text>
+          <text x="20" y="40" text-anchor="end" font-size="7" fill="#475569" font-family="monospace" id="wa-mid">250</text>
+          <text x="20" y="8"  text-anchor="end" font-size="7" fill="#475569" font-family="monospace" id="wa-top">500</text>
+          <line x1="22" y1="39" x2="24" y2="39" stroke="#2a4060" stroke-width="0.5"/>
+          <line x1="22" y1="8"  x2="24" y2="8"  stroke="#2a4060" stroke-width="0.5"/>
+          <rect x="30"  y="46" width="14" height="10" rx="2" fill="#3b82f6"/>
+          <text x="37"  y="44" text-anchor="middle" font-size="7" fill="#60a5fa" font-family="monospace">50</text>
+          <rect x="50"  y="36" width="14" height="20" rx="2" fill="#3b82f6"/>
+          <text x="57"  y="34" text-anchor="middle" font-size="7" fill="#60a5fa" font-family="monospace">100</text>
+          <rect x="70"  y="42" width="14" height="14" rx="2" fill="#3b82f6"/>
+          <text x="77"  y="40" text-anchor="middle" font-size="7" fill="#60a5fa" font-family="monospace">75</text>
+          <rect x="90"  y="30" width="14" height="26" rx="2" fill="#3b82f6"/>
+          <text x="97"  y="28" text-anchor="middle" font-size="7" fill="#60a5fa" font-family="monospace">130</text>
+          <rect x="110" y="39" width="14" height="17" rx="2" fill="#3b82f6"/>
+          <text x="117" y="37" text-anchor="middle" font-size="7" fill="#60a5fa" font-family="monospace">90</text>
+          <rect x="132" y="56" width="16" height="0"  rx="2" fill="#fbbf24" id="wb-live"/>
+          <text x="140" y="54" text-anchor="middle" font-size="7" fill="#fcd34d" font-family="monospace" id="wt-live"></text>
+          <text x="37"  y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">一</text>
+          <text x="57"  y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">二</text>
+          <text x="77"  y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">三</text>
+          <text x="97"  y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">四</text>
+          <text x="117" y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">五</text>
+          <text x="140" y="66" text-anchor="middle" font-size="6" fill="#fcd34d" font-family="monospace">今</text>
+        </svg>
+      </div>
+      <div class="cb">
+        <div class="cl">CO₂ 累計 (kg)</div>
+        <svg width="100%" viewBox="0 0 160 72">
+          <line x1="24" y1="4" x2="24" y2="56" stroke="#2a4060" stroke-width="0.5"/>
+          <line x1="24" y1="56" x2="158" y2="56" stroke="#2a4060" stroke-width="0.5"/>
+          <text x="20" y="57" text-anchor="end" font-size="7" fill="#475569" font-family="monospace">0</text>
+          <text x="20" y="40" text-anchor="end" font-size="7" fill="#475569" font-family="monospace" id="co-mid">1.5</text>
+          <text x="20" y="8"  text-anchor="end" font-size="7" fill="#475569" font-family="monospace" id="co-top">3</text>
+          <line x1="22" y1="39" x2="24" y2="39" stroke="#2a4060" stroke-width="0.5"/>
+          <line x1="22" y1="8"  x2="24" y2="8"  stroke="#2a4060" stroke-width="0.5"/>
+          <polyline id="co2-poly" points="24,56 54,52 84,46 114,40 130,35" fill="none" stroke="#f97316" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 2" opacity="0.4"/>
+          <circle id="co2-end" cx="144" cy="56" r="2.5" fill="#f97316"/>
+          <text id="co2-val" x="147" y="55" font-size="8" fill="#f97316" font-family="monospace">0.00</text>
+          <text x="150" y="66" text-anchor="middle" font-size="6" fill="#f97316" font-family="monospace">今</text>
+        </svg>
+      </div>
+      <div class="cb">
+        <div class="cl">浪費金額 NT$</div>
+        <svg width="100%" viewBox="0 0 160 72">
+          <line x1="24" y1="4" x2="24" y2="56" stroke="#2a4060" stroke-width="0.5"/>
+          <line x1="24" y1="56" x2="158" y2="56" stroke="#2a4060" stroke-width="0.5"/>
+          <text x="20" y="57" text-anchor="end" font-size="7" fill="#475569" font-family="monospace">0</text>
+          <text x="20" y="40" text-anchor="end" font-size="7" fill="#475569" font-family="monospace" id="nt-mid">60</text>
+          <text x="20" y="8"  text-anchor="end" font-size="7" fill="#475569" font-family="monospace" id="nt-top">120</text>
+          <line x1="22" y1="39" x2="24" y2="39" stroke="#2a4060" stroke-width="0.5"/>
+          <line x1="22" y1="8"  x2="24" y2="8"  stroke="#2a4060" stroke-width="0.5"/>
+          <rect x="30"  y="48" width="14" height="8"  rx="2" fill="#a855f7"/>
+          <text x="37"  y="46" text-anchor="middle" font-size="7" fill="#c084fc" font-family="monospace">20</text>
+          <rect x="50"  y="38" width="14" height="18" rx="2" fill="#a855f7"/>
+          <text x="57"  y="36" text-anchor="middle" font-size="7" fill="#c084fc" font-family="monospace">45</text>
+          <rect x="70"  y="42" width="14" height="14" rx="2" fill="#a855f7"/>
+          <text x="77"  y="40" text-anchor="middle" font-size="7" fill="#c084fc" font-family="monospace">35</text>
+          <rect x="90"  y="32" width="14" height="24" rx="2" fill="#a855f7"/>
+          <text x="97"  y="30" text-anchor="middle" font-size="7" fill="#c084fc" font-family="monospace">60</text>
+          <rect x="110" y="44" width="14" height="12" rx="2" fill="#a855f7"/>
+          <text x="117" y="42" text-anchor="middle" font-size="7" fill="#c084fc" font-family="monospace">30</text>
+          <rect x="132" y="56" width="16" height="0"  rx="2" fill="#e879f9" id="nb-live"/>
+          <text x="140" y="54" text-anchor="middle" font-size="7" fill="#e879f9" font-family="monospace" id="nt-live"></text>
+          <text x="37"  y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">一</text>
+          <text x="57"  y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">二</text>
+          <text x="77"  y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">三</text>
+          <text x="97"  y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">四</text>
+          <text x="117" y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">五</text>
+          <text x="140" y="66" text-anchor="middle" font-size="6" fill="#e879f9" font-family="monospace">今</text>
+        </svg>
+      </div>
+      <div class="cb">
+        <div class="cl">全球今日廚餘 (萬噸)</div>
+        <svg width="100%" viewBox="0 0 160 72">
+          <line x1="24" y1="4" x2="24" y2="56" stroke="#2a4060" stroke-width="0.5"/>
+          <line x1="24" y1="56" x2="158" y2="56" stroke="#2a4060" stroke-width="0.5"/>
+          <text x="20" y="57" text-anchor="end" font-size="7" fill="#475569" font-family="monospace">0</text>
+          <text x="20" y="40" text-anchor="end" font-size="7" fill="#475569" font-family="monospace" id="gl-mid">178</text>
+          <text x="20" y="8"  text-anchor="end" font-size="7" fill="#475569" font-family="monospace" id="gl-top">356</text>
+          <line x1="22" y1="39" x2="24" y2="39" stroke="#2a4060" stroke-width="0.5"/>
+          <line x1="22" y1="8"  x2="24" y2="8"  stroke="#2a4060" stroke-width="0.5"/>
+          <polyline id="gl-poly" points="24,56" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round"/>
+          <circle id="gl-dot" cx="24" cy="56" r="2.5" fill="#4ade80"/>
+          <text id="gl-val" x="27" y="54" font-size="8" fill="#4ade80" font-family="monospace">—</text>
+          <text x="24"  y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">0時</text>
+          <text x="84"  y="66" text-anchor="middle" font-size="6" fill="#475569" font-family="monospace">12時</text>
+          <text x="152" y="66" text-anchor="middle" font-size="6" fill="#4ade80" font-family="monospace">現在</text>
+        </svg>
+      </div>
+    </div>
+    <div class="po" id="po">
+      <div class="ph">
+        <span style="font-size:20px;" id="po-ic">⚠</span>
+        <span style="font-size:12px;font-weight:500;color:#e2e8f0;font-family:monospace;">廚餘投入偵測</span>
+        <span style="margin-left:auto;font-size:10px;color:#64748b;font-family:monospace;" id="po-tm"></span>
+      </div>
+      <div class="pw">
+        <span class="pn" id="po-wn">0</span><span class="pu">g</span>
+        <span class="pg2" id="po-wg">本次投入</span>
+      </div>
+      <div class="peq">相當於 <em id="po-eq">—</em></div>
+      <div class="pnd" id="po-nd">—</div>
+      <div class="pm">
+        <div class="pmc"><div class="pml">今日累計</div><div class="pmv" id="po-kg">0.00kg</div></div>
+        <div class="pmc"><div class="pml">CO₂</div><div class="pmv" id="po-co2">0.00kg</div></div>
+        <div class="pmc"><div class="pml">浪費金額</div><div class="pmv" id="po-ntd">NT$0</div></div>
+      </div>
+      <button class="pcl" onclick="closePanel()">✕ 關閉，回到圖表</button>
+    </div>
+  </div>
+</div>
+
+<div class="gs">
+  <span class="gsl">今日全球廚餘</span>
+  <span class="gsn" id="g-num">—</span>
+  <span class="gsu">公噸</span>
+  <span class="gss">FAO · +41,200 kg/s</span>
+</div>
+
+<svg viewBox="0 0 50 34" aria-hidden="true" style="width:50px;height:34px;display:block;">
+  <rect x="13" y="0" width="24" height="34" rx="4" fill="#2a2a4a"/>
+  <rect x="17" y="0" width="16" height="34" rx="3" fill="#1a1a2e"/>
+</svg>
+
+<div class="ba">
+  <div class="tr"><div class="rs"></div><div class="rs"></div><div class="rs"></div><div class="rs"></div><div class="rs"></div></div>
+  <div class="lid" id="lid"><div class="ls"></div><div class="ls"></div><div class="ls"></div><div class="ls"></div><div class="ls"></div></div>
+  <div class="bw" id="bw">
+    <div class="bi">
+      <div class="sr"><div class="sl" id="sl"></div><span class="st" id="st">壓力感測器 · 待機</span></div>
+      <div class="gwr">
+        <div class="gwl">桶內重量</div>
+        <div class="gtk"><div class="gbr" id="gbr" style="width:0%;"></div></div>
+        <div class="gv" id="gv">0.00 kg / 5.00 kg</div>
+      </div>
+    </div>
+    <div class="tg">NCCU-B1<br>湯水分離:ON<br>Wi-Fi:連線中</div>
+    <div class="dz" id="dz"></div>
+  </div>
+  <div class="spt" id="spt"><i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:13px;flex-shrink:0;"></i>請先瀝乾湯汁！</div>
+  <div class="wr"><div class="wh"><div class="whi"></div></div><div class="wh"><div class="whi"></div></div></div>
+</div>
+
+<div class="tp">
+  <div class="tt">選擇廚餘類型，點一下模擬投入 ↓</div>
+  <div class="tgd">
+    <button class="tbtn" onclick="tw(this,50,'🍚','少量剩飯','0.2份兒童口糧','少拿多添是好習慣！需要再去添飯。',false,'😯')"><span class="te">🍚</span><span class="tn">少量剩飯</span><span class="tgg">50 g</span></button>
+    <button class="tbtn" onclick="tw(this,150,'🥣','半碗飯菜','0.5份兒童口糧','多吃一口，世界少一個飢餓的靈魂。下次點飯少！',false,'😱')"><span class="te">🥣</span><span class="tn">半碗飯菜</span><span class="tgg">150 g</span></button>
+    <button class="tbtn" onclick="tw(this,280,'🍜','有湯便當','0.9份兒童口糧','請先瀝乾湯汁再投入！足以讓孩子吃半天。',true,'😢')"><span class="te">🍜</span><span class="tn">有湯便當</span><span class="tgg">280 g</span><span class="ttg">含湯汁</span></button>
+    <button class="tbtn" onclick="tw(this,320,'🥡','整份便當','1份完整口糧','這份食物足以讓一個孩子吃飽一餐。請認真思考。',false,'😰')"><span class="te">🥡</span><span class="tn">整份便當</span><span class="tgg">320 g</span></button>
+    <button class="tbtn" onclick="tw(this,90,'🍊','剩餘水果','0.3份兒童口糧','水果別浪費！榨汁或做成果醬都很棒。',false,'🙁')"><span class="te">🍊</span><span class="tn">剩餘水果</span><span class="tgg">90 g</span></button>
+    <button class="tbtn" onclick="tw(this,200,'🧋','含糖飲料','0.6份兒童口糧','飲料只喝一半？下次少點一杯！',true,'😯')"><span class="te">🧋</span><span class="tn">含糖飲料</span><span class="tgg">200 g</span><span class="ttg">含液體</span></button>
+  </div>
+  <div class="tr2">
+    <button class="rb" onclick="resetAll()"><i class="ti ti-refresh" aria-hidden="true" style="font-size:14px;"></i> 重置數據</button>
+    <button class="rb" onclick="closePanel()" id="cb2" style="display:none;"><i class="ti ti-layout-dashboard" aria-hidden="true" style="font-size:14px;"></i> 回到圖表</button>
+  </div>
+</div>
+
+<div class="ppl" aria-hidden="true">
+  <div class="person" style="animation-delay:0s;"><div style="width:12px;height:12px;border-radius:50%;background:#c9a17a;"></div><div style="width:10px;height:14px;background:#3b82f6;border-radius:2px;"></div><div style="display:flex;gap:2px;"><div style="width:3px;height:8px;background:#1e3a5f;border-radius:2px;"></div><div style="width:3px;height:8px;background:#1e3a5f;border-radius:2px;"></div></div></div>
+  <div class="person" style="animation-delay:0.5s;"><div style="width:12px;height:12px;border-radius:50%;background:#e8b89a;"></div><div style="width:10px;height:14px;background:#ec4899;border-radius:2px;"></div><div style="display:flex;gap:2px;"><div style="width:3px;height:8px;background:#831843;border-radius:2px;"></div><div style="width:3px;height:8px;background:#831843;border-radius:2px;"></div></div></div>
+  <div class="person" style="animation-delay:1s;"><div style="width:12px;height:12px;border-radius:50%;background:#a07850;"></div><div style="width:10px;height:14px;background:#16a34a;border-radius:2px;"></div><div style="display:flex;gap:2px;"><div style="width:3px;height:8px;background:#14532d;border-radius:2px;"></div><div style="width:3px;height:8px;background:#14532d;border-radius:2px;"></div></div></div>
+  <div class="person" style="animation-delay:1.5s;"><div style="width:12px;height:12px;border-radius:50%;background:#d4a57a;"></div><div style="width:10px;height:14px;background:#6b7280;border-radius:2px;"></div><div style="display:flex;gap:2px;"><div style="width:3px;height:8px;background:#374151;border-radius:2px;"></div><div style="width:3px;height:8px;background:#374151;border-radius:2px;"></div></div></div>
+  <div class="person" style="animation-delay:2s;"><div style="width:12px;height:12px;border-radius:50%;background:#c09070;"></div><div style="width:10px;height:14px;background:#f97316;border-radius:2px;"></div><div style="display:flex;gap:2px;"><div style="width:3px;height:8px;background:#7c2d12;border-radius:2px;"></div><div style="width:3px;height:8px;background:#7c2d12;border-radius:2px;"></div></div></div>
+</div>
+
+</div>
+
+<script>
+const PER_SEC=1300000000000/(365*24*3600);
+const t0=Date.now();
+const now0=new Date();
+const sod=new Date(now0.getFullYear(),now0.getMonth(),now0.getDate());
+const kgLoad=((now0-sod)/1000)*PER_SEC;
+let lKg=0,lCo2=0,lNtd=0,lWg=0,busy=false;
+
+function pad(n){return String(n).padStart(2,'0');}
+function tick(){const n=new Date();document.getElementById('clk').textContent=pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds());}
+setInterval(tick,1000);tick();
+
+function glKg(){return kgLoad+(Date.now()-t0)/1000*PER_SEC;}
+
+function updGlobal(){
+  const kg=glKg(), t=Math.round(kg/1000), wan=(t/10000).toFixed(1);
+  document.getElementById('g-num').textContent=t.toLocaleString();
+  const maxW=356, frac=Math.min(((now0-sod)/1000+(Date.now()-t0)/1000)/86400,1);
+  const pts=[];
+  for(let i=0;i<=10;i++){const f=i/10;if(f>frac+0.001)break;const x=24+f*128,y=56-Math.min((PER_SEC*86400*f/1000/10000)/maxW,1)*52;pts.push(x.toFixed(1)+','+y.toFixed(1));}
+  const cx=(24+frac*128).toFixed(1),cy=(56-Math.min((t/10000)/maxW,1)*52).toFixed(1);
+  if(!pts.length||pts[pts.length-1]!==cx+','+cy)pts.push(cx+','+cy);
+  document.getElementById('gl-poly').setAttribute('points',pts.join(' '));
+  document.getElementById('gl-dot').setAttribute('cx',cx);
+  document.getElementById('gl-dot').setAttribute('cy',cy);
+  const vx=Math.min(parseFloat(cx)+3,145);
+  document.getElementById('gl-val').setAttribute('x',vx);
+  document.getElementById('gl-val').setAttribute('y',Math.max(parseFloat(cy)-3,10));
+  document.getElementById('gl-val').textContent=wan+'萬';
+}
+setInterval(updGlobal,800);updGlobal();
+
+function updWaste(){
+  const maxG=Math.max(lWg*1.6,500);
+  const h=lWg>0?Math.max(Math.min((lWg/maxG)*52,52),2):0;
+  const y=56-h;
+  document.getElementById('wb-live').setAttribute('y',y);
+  document.getElementById('wb-live').setAttribute('height',h);
+  document.getElementById('wt-live').textContent=lWg>0?lWg:'';
+  document.getElementById('wt-live').setAttribute('y',y-2);
+  document.getElementById('wa-mid').textContent=Math.round(maxG/2);
+  document.getElementById('wa-top').textContent=Math.round(maxG);
+}
+
+function updCo2(){
+  const maxC=Math.max(lCo2*1.6,3);
+  const cx=144,cy=lCo2>0?56-Math.min(lCo2/maxC,1)*52:56;
+  document.getElementById('co2-end').setAttribute('cx',cx);
+  document.getElementById('co2-end').setAttribute('cy',cy.toFixed(1));
+  document.getElementById('co2-val').textContent=lCo2.toFixed(2);
+  document.getElementById('co2-val').setAttribute('x',cx>140?cx-20:cx+3);
+  document.getElementById('co2-val').setAttribute('y',(cy-3).toFixed(1));
+  document.getElementById('co-mid').textContent=(maxC/2).toFixed(1);
+  document.getElementById('co-top').textContent=maxC.toFixed(1);
+}
+
+function updNtd(){
+  const maxN=Math.max(lNtd*1.6,120);
+  const h=lNtd>0?Math.max(Math.min((lNtd/maxN)*52,52),2):0;
+  const y=56-h;
+  document.getElementById('nb-live').setAttribute('y',y);
+  document.getElementById('nb-live').setAttribute('height',h);
+  document.getElementById('nt-live').textContent=lNtd>0?lNtd:'';
+  document.getElementById('nt-live').setAttribute('y',y-2);
+  document.getElementById('nt-mid').textContent=Math.round(maxN/2);
+  document.getElementById('nt-top').textContent=Math.round(maxN);
+}
+
+function spawn(emoji,g){
+  const z=document.getElementById('dz');
+  const p=document.createElement('div');p.className='particle';p.textContent=emoji;
+  const lx=15+Math.random()*65;p.style.left=lx+'%';p.style.top='0px';
+  z.appendChild(p);
+  setTimeout(()=>{
+    const r=document.createElement('div');r.className='spr';r.style.left='calc('+lx+'% - 14px)';r.style.top='85px';z.appendChild(r);
+    const f=document.createElement('div');f.className='fl';f.textContent='+'+g+'g';f.style.left=lx+'%';f.style.top='62px';z.appendChild(f);
+    setTimeout(()=>r.remove(),750);setTimeout(()=>f.remove(),1300);
+  },460);
+  setTimeout(()=>p.remove(),1000);
+}
+
+function tw(btn,g,emoji,food,equiv,nudge,soup,icon){
+  if(busy)return;busy=true;
+  document.querySelectorAll('.tbtn').forEach(b=>b.disabled=true);
+  document.getElementById('sl').classList.add('active');
+  document.getElementById('st').textContent='偵測中…';
+  document.getElementById('lid').classList.add('open');
+  spawn(emoji,g);
+  const bw=document.getElementById('bw');bw.classList.add('shake');setTimeout(()=>bw.classList.remove('shake'),560);
+
+  setTimeout(()=>{
+    document.getElementById('lid').classList.remove('open');
+    lKg=+(lKg+g/1000).toFixed(3);lCo2=+(lCo2+g/1000*2.5).toFixed(3);lNtd=Math.round(lNtd+g*0.4);lWg=Math.round(lWg+g);
+    document.getElementById('sl').classList.remove('active');
+    document.getElementById('st').textContent='秤重完成 · 上傳中';
+    document.getElementById('gbr').style.width=Math.min((lKg/5)*100,100).toFixed(1)+'%';
+    document.getElementById('gv').textContent=lKg.toFixed(2)+' kg / 5.00 kg';
+    updWaste();updCo2();updNtd();
+    document.getElementById('spt').classList.toggle('show',soup);
+  },680);
+
+  setTimeout(()=>{
+    document.getElementById('st').textContent='壓力感測器 · 待機';
+    const n=new Date();
+    document.getElementById('po-tm').textContent=pad(n.getHours())+':'+pad(n.getMinutes());
+    document.getElementById('po-ic').textContent=icon;
+    document.getElementById('po-wn').textContent=g;
+    document.getElementById('po-wg').textContent=food;
+    document.getElementById('po-eq').textContent=equiv;
+    document.getElementById('po-nd').textContent=nudge;
+    document.getElementById('po-kg').textContent=lKg.toFixed(2)+'kg';
+    document.getElementById('po-co2').textContent=lCo2.toFixed(2)+'kg';
+    document.getElementById('po-ntd').textContent='NT$'+lNtd;
+    document.getElementById('po').classList.add('show');
+    document.getElementById('cb2').style.display='flex';
+    document.querySelectorAll('.tbtn').forEach(b=>b.disabled=false);
+    busy=false;
+  },1200);
+}
+
+function closePanel(){document.getElementById('po').classList.remove('show');document.getElementById('cb2').style.display='none';}
+
+function resetAll(){
+  lKg=0;lCo2=0;lNtd=0;lWg=0;
+  document.getElementById('gbr').style.width='0%';
+  document.getElementById('gv').textContent='0.00 kg / 5.00 kg';
+  document.getElementById('spt').classList.remove('show');
+  updWaste();updCo2();updNtd();closePanel();
+}
+
+updWaste();updCo2();updNtd();
+</script>
